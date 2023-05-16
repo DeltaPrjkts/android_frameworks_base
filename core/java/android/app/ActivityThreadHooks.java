@@ -10,6 +10,7 @@ import android.os.Process;
 import android.os.RemoteException;
 import android.util.Log;
 
+import com.android.internal.app.ContactScopes;
 import com.android.internal.app.StorageScopesAppHooks;
 import com.android.internal.gmscompat.GmsHooks;
 
@@ -57,6 +58,7 @@ class ActivityThreadHooks {
     // called from both main and worker threads
     static void onGosPackageStateChanged(Context ctx, GosPackageState state, boolean fromBind) {
         StorageScopesAppHooks.maybeEnable(state);
+        ContactScopes.maybeEnable(ctx, state);
     }
 
     static Service instantiateService(String className) {
