@@ -2,6 +2,8 @@
 <resources>
     <staging-public-group type="array" first-id="0x0195f000">
         <public name="read_additional_security_state_known_signers"/>
+        <!-- @hide -->
+        <public name="system_browser_package_names"/>
     </staging-public-group>
 
     <staging-public-group type="bool" first-id="0x018bf000">
