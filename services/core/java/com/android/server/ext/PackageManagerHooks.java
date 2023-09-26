@@ -121,6 +121,9 @@ public class PackageManagerHooks {
         flagsArr[AppBindArgs.FLAGS_IDX_GSERVICES_FLAGS_REDIRECT] =
                 getGservicesFlagsRedirectFlag(pmComputer, appInfo, appUid, userId);
 
+        flagsArr[AppBindArgs.FLAGS_IDX_DYN_CODE_LOADING] =
+                android.ext.dcl.DynCodeLoading.getAppBindFlags(context, userId, appInfo, unfilteredGosPs);
+
         var b = new Bundle();
         b.putParcelable(AppBindArgs.KEY_GOS_PACKAGE_STATE, gosPs);
         b.putIntArray(AppBindArgs.KEY_FLAGS_ARRAY, flagsArr);
