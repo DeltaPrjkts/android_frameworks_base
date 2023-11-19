@@ -52,5 +52,7 @@
         <public name="usb_port_security_error_title"/>
         <!-- @hide -->
         <public name="clipboard_access_blocked"/>
+        <!-- @hide -->
+        <public name="notif_native_debug_title"/>
     </staging-public-group>
 </resources>
