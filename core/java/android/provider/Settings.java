@@ -14509,6 +14509,10 @@ public final class Settings {
 
         /** @hide */
         @Protected(readWrite = KnownSystemPackage.SETTINGS)
+        public static final String NFC_AUTO_OFF = "nfc_off_timeout";
+
+        /** @hide */
+        @Protected(readWrite = KnownSystemPackage.SETTINGS)
         public static final String SHOW_SYSTEM_PROCESS_CRASH_NOTIFICATIONS = "show_system_process_crash_notifs";
 
         /** @hide */
