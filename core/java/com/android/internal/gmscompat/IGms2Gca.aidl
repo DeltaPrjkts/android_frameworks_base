@@ -49,4 +49,6 @@ interface IGms2Gca {
 
     void raisePackageToForeground(String targetPkg, long durationMs, @nullable String reason, int reasonCode,
                                   @nullable String serviceClassName);
+
+    oneway void maybeShowRcsRequirementsNotification(boolean isTs43Verification);
 }
