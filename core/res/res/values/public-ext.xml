@@ -8,6 +8,8 @@
         <public name="setting_default_allow_disabling_hardening_via_app_compat_config"/>
         <public name="config_usbPortSecuritySupported"/>
         <public name="config_usb_port_security_applies_to_pogo_pins"/>        
+        <!-- @hide -->
+        <public name="setting_default_allow_clipboard_read"/>
     </staging-public-group>
 
     <staging-public-group type="drawable" first-id="0x0194f000">
