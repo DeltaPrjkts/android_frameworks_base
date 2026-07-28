@@ -47,5 +47,6 @@ interface IGms2Gca {
 
     Notification getMediaProjectionNotification();
 
-    void raisePackageToForeground(String targetPkg, long durationMs, @nullable String reason, int reasonCode);
+    void raisePackageToForeground(String targetPkg, long durationMs, @nullable String reason, int reasonCode,
+                                  @nullable String serviceClassName);
 }
