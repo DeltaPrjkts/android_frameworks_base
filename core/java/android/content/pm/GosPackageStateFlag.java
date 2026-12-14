@@ -39,6 +39,8 @@ public interface GosPackageStateFlag {
     /** @hide */ int ALLOW_CLIPBOARD_READ_NON_DEFAULT = 29;
     /** @hide */ int ALLOW_CLIPBOARD_READ = 30;
     /** @hide */ int SUPPRESS_CLIPBOARD_ACCESS_DENIAL_NOTIF = 31;
+    /** @hide */ int USE_EXEC_SPAWNING_NON_DEFAULT = 32;
+    /** @hide */ int USE_EXEC_SPAWNING = 33;
 
     /** @hide */
     @IntDef(value = {
@@ -70,6 +72,8 @@ public interface GosPackageStateFlag {
             ALLOW_CLIPBOARD_READ_NON_DEFAULT,
             ALLOW_CLIPBOARD_READ,
             SUPPRESS_CLIPBOARD_ACCESS_DENIAL_NOTIF,
+            USE_EXEC_SPAWNING_NON_DEFAULT,
+            USE_EXEC_SPAWNING,
     })
     @Retention(RetentionPolicy.SOURCE)
     @interface Enum {}
