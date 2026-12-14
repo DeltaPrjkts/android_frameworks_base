@@ -8,7 +8,6 @@ import android.content.pm.GosPackageState;
 import android.ext.settings.app.AswUseExecSpawning;
 import android.ext.settings.app.AswUseExtendedVaSpace;
 import android.ext.settings.app.AswUseHardenedMalloc;
-import android.os.Build;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.os.ZygoteSelectionMode;
@@ -129,10 +128,12 @@ public class ZygoteExtraArgs implements Parcelable {
     }
 
     public long getSelinuxFlags() {
-        if (Build.IS_DEBUGGABLE || Build.IS_EMULATOR) {
-            if (!SELinuxFlags.kernelSupportsSELinuxFlags()) {
-                return 0L;
-            }
+        // Kernels without the grapheneos_flags process attribute can't apply these flags, and
+        // libselinux fails the whole setcontext when writing them, which would prevent app
+        // processes from starting. Skip them on such kernels on all build types: the AppSwitches
+        // that depend solely on them report themselves as unsupported (IR_UNSUPPORTED_BY_KERNEL).
+        if (!SELinuxFlags.kernelSupportsSELinuxFlags()) {
+            return 0L;
         }
         return selinuxFlags;
     }

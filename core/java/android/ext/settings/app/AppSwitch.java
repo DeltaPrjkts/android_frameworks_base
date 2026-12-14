@@ -33,6 +33,8 @@ public abstract class AppSwitch {
     public static final int IR_REQUIRED_BY_HARDENED_MALLOC = 7;
     public static final int IR_REQUIRED_BY_ZYGOTE_SPAWNING = 8;
     public static final int IR_IS_DEFAULT_IME = 9;
+    // the switch is enforced only via SELinux flags, which the kernel doesn't support
+    public static final int IR_UNSUPPORTED_BY_KERNEL = 10;
 
     // default value reasons
     public static final int DVR_UNKNOWN = 0;

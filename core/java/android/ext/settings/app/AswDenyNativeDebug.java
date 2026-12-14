@@ -23,6 +23,12 @@ public class AswDenyNativeDebug extends AppSwitch {
     @Override
     public Boolean getImmutableValue(Context ctx, int userId, ApplicationInfo appInfo,
                                      GosPackageState ps, StateInfo si) {
+        if (!SELinuxFlags.kernelSupportsSELinuxFlags()) {
+            // ptrace restriction is enforced only by the kernel via SELinux flags
+            si.immutabilityReason = IR_UNSUPPORTED_BY_KERNEL;
+            return false;
+        }
+
         if (appInfo.isSystemApp() && !SELinuxFlags.isSystemAppSepolicyWeakeningAllowed()) {
             si.immutabilityReason = IR_IS_SYSTEM_APP;
             return true;

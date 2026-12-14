@@ -34,6 +34,13 @@ public class AswRestrictWebViewDynCodeLoading extends AppSwitch {
     @Override
     public Boolean getImmutableValue(Context ctx, int userId, ApplicationInfo appInfo,
                                      GosPackageState ps, StateInfo si) {
+        if (!SELinuxFlags.kernelSupportsSELinuxFlags()) {
+            // unlike memory and storage DCL restrictions, which are also enforced in ART, WebView
+            // DCL restriction is enforced only by the kernel via SELinux flags
+            si.immutabilityReason = IR_UNSUPPORTED_BY_KERNEL;
+            return false;
+        }
+
         if (appInfo.isSystemApp()) {
             if (shouldAllowByDefaultToSystemPackage(ctx, appInfo.packageName)) {
                 // allow manual restriction
